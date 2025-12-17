@@ -1,0 +1,28 @@
+# --- Web backend ---
+Flask==2.3.2
+flask-cors==3.0.10
+
+# --- LangChain et écosystème ---
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-huggingface>=0.0.3
+
+# --- Embeddings et NLP ---
+sentence-transformers>=2.2.2
+transformers>=4.35.0
+torch>=2.1.0
+
+# --- Base de vecteurs ---
+chromadb>=0.5.0
+
+# --- Utilitaires ---
+tqdm
+numpy
+pandas
+
+# --- Gestion environnement & API ---
+python-dotenv==1.0.0
+requests==2.32.0
+
+# --- Optionnel mais utile pour la compatibilité ---
+faiss-cpu>=1.7.4

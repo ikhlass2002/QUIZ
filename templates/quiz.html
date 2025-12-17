@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Assistant Dermatologique</title>
+</head>
+<body>
+  <h2>💬 Pose ta question dermatologique</h2>
+  <input id="question" type="text" placeholder="Ex: J’ai des boutons sur le front...">
+  <button onclick="ask()">Envoyer</button>
+  <pre id="response"></pre>
+
+  <script>
+    async function ask() {
+      const question = document.getElementById("question").value;
+      const res = await fetch("/ask", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question})
+      });
+      const data = await res.json();
+      document.getElementById("response").innerText = data.answer || data.error;
+    }
+  </script>
+</body>
+</html>
